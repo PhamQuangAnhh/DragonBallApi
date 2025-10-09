@@ -25,6 +25,7 @@ import vn.edu.usth.dragonballapi.network.RetrofitClient;
 
 import java.util.List;
 
+
 public class CharacterDetailFragment extends Fragment {
 
     private static final String ARG_CHARACTER_ID = "character_id";
@@ -107,32 +108,25 @@ public class CharacterDetailFragment extends Fragment {
         raceGenderView.setText(raceGender);
         affiliationView.setText(character.getAffiliation());
 
+        // Xử lý Base KI
         String baseKi = character.getKi();
         if (baseKi != null && !baseKi.trim().isEmpty() && !baseKi.equalsIgnoreCase("undefined")) {
             kiView.setText(baseKi);
         } else {
             kiView.setText("0");
         }
-
-        List<Transformation> transformations = character.getTransformations();
-        if (transformations != null && !transformations.isEmpty()) {
-            Transformation lastTransformation = transformations.get(transformations.size() - 1);
-            String totalKi = lastTransformation.getKi();
-            if (totalKi != null && !totalKi.trim().isEmpty() && !totalKi.equalsIgnoreCase("undefined")) {
-                totalKiView.setText(totalKi);
-            } else {
-                totalKiView.setText("0");
-            }
+        // Xử lý Total KI
+        String maxKi = character.getMaxKi();
+        if (maxKi != null && !maxKi.trim().isEmpty() && !maxKi.equalsIgnoreCase("undefined")) {
+            totalKiView.setText(maxKi);
         } else {
-            // Nếu không có transformation, Total KI = Base KI
-            if (baseKi != null && !baseKi.trim().isEmpty() && !baseKi.equalsIgnoreCase("undefined")) {
-                totalKiView.setText(baseKi);
-            } else {
-                totalKiView.setText("0");
-            }
+            // Nếu không có maxKi, thì Total KI = Base KI
+            totalKiView.setText(kiView.getText().toString());
         }
 
+        // Sự kiện click vẫn giữ nguyên
         imageView.setOnClickListener(v -> {
+            List<Transformation> transformations = character.getTransformations();
             if (transformations != null && !transformations.isEmpty()) {
                 TransformationsBottomSheetFragment bottomSheet =
                         TransformationsBottomSheetFragment.newInstance(transformations);

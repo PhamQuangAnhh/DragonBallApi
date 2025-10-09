@@ -15,6 +15,9 @@ public class Character implements Serializable {
     @SerializedName("ki")
     private String ki;
 
+    @SerializedName("maxKi")
+    private String maxKi;
+
     @SerializedName("race")
     private String race;
 
@@ -40,6 +43,7 @@ public class Character implements Serializable {
     public int getId() { return id; }
     public String getName() { return name; }
     public String getKi() { return ki; }
+    public String getMaxKi() { return maxKi; }
     public String getRace() { return race; }
     public String getGender() { return gender; }
     public String getDescription() { return description; }
