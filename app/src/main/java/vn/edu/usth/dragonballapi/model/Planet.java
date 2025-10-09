@@ -2,7 +2,9 @@ package vn.edu.usth.dragonballapi.model;
 
 import com.google.gson.annotations.SerializedName;
 
-public class Planet {
+import java.io.Serializable;
+
+public class Planet implements Serializable {
     @SerializedName("id")
     private int id;
 

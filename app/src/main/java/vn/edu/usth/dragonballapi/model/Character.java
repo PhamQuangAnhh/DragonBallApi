@@ -2,7 +2,10 @@ package vn.edu.usth.dragonballapi.model;
 
 import com.google.gson.annotations.SerializedName;
 
-public class Character {
+import java.io.Serializable;
+import java.util.List;
+
+public class Character implements Serializable {
     @SerializedName("id")
     private int id;
 
@@ -30,6 +33,9 @@ public class Character {
     @SerializedName("originPlanet")
     private Planet originPlanet;
 
+    @SerializedName("transformations")
+    private List<Transformation> transformations;
+
     // Getters
     public int getId() { return id; }
     public String getName() { return name; }
@@ -40,4 +46,7 @@ public class Character {
     public String getImage() { return image; }
     public String getAffiliation() { return affiliation; }
     public Planet getOriginPlanet() { return originPlanet; }
+    public List<Transformation> getTransformations() {
+        return transformations;
+    }
 }
