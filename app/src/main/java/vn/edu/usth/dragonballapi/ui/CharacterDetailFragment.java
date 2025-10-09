@@ -94,27 +94,19 @@ public class CharacterDetailFragment extends Fragment {
         View view = getView();
         if (view == null) return;
 
-        // Ánh xạ đầy đủ các view
         ImageView imageView = view.findViewById(R.id.character_detail_image);
         TextView nameView = view.findViewById(R.id.character_detail_name);
-        TextView raceGenderView = view.findViewById(R.id.character_detail_race_gender); // <-- View bị thiếu dữ liệu
-        TextView affiliationView = view.findViewById(R.id.character_detail_affiliation); // <-- View bị thiếu dữ liệu
+        TextView raceGenderView = view.findViewById(R.id.character_detail_race_gender);
+        TextView affiliationView = view.findViewById(R.id.character_detail_affiliation);
         TextView kiView = view.findViewById(R.id.character_detail_ki);
         TextView totalKiView = view.findViewById(R.id.character_detail_total_ki);
 
-        // Gán dữ liệu
         Glide.with(this).load(character.getImage()).into(imageView);
         nameView.setText(character.getName());
-
-        // ===============================================
-        // == BỔ SUNG CÁC DÒNG GÁN DỮ LIỆU BỊ THIẾU Ở ĐÂY ==
-        // ===============================================
         String raceGender = character.getRace() + " - " + character.getGender();
         raceGenderView.setText(raceGender);
         affiliationView.setText(character.getAffiliation());
-        // ===============================================
 
-        // Logic xử lý KI (giữ nguyên)
         String baseKi = character.getKi();
         if (baseKi != null && !baseKi.trim().isEmpty() && !baseKi.equalsIgnoreCase("undefined")) {
             kiView.setText(baseKi);
@@ -132,10 +124,14 @@ public class CharacterDetailFragment extends Fragment {
                 totalKiView.setText("0");
             }
         } else {
-            totalKiView.setText("0");
+            // Nếu không có transformation, Total KI = Base KI
+            if (baseKi != null && !baseKi.trim().isEmpty() && !baseKi.equalsIgnoreCase("undefined")) {
+                totalKiView.setText(baseKi);
+            } else {
+                totalKiView.setText("0");
+            }
         }
 
-        // Sự kiện click (giữ nguyên)
         imageView.setOnClickListener(v -> {
             if (transformations != null && !transformations.isEmpty()) {
                 TransformationsBottomSheetFragment bottomSheet =
