@@ -20,10 +20,11 @@ public class CharacterPagerAdapter extends FragmentStateAdapter {
     @NonNull
     @Override
     public Fragment createFragment(int position) {
-        // Tạo một fragment mới cho nhân vật ở vị trí 'position'
-        Character character = characterList.get(position);
-        return CharacterDetailFragment.newInstance(character);
+        // THAY ĐỔI: Lấy ID và truyền vào Fragment
+        int characterId = characterList.get(position).getId();
+        return CharacterDetailFragment.newInstance(characterId);
     }
+
 
     @Override
     public int getItemCount() {

@@ -21,4 +21,7 @@ public interface ApiService {
     // Ví dụ: https://www.dragonball-api.com/api/characters/1
     @GET("characters/{id}")
     Call<Character> getCharacterById(@Path("id") int characterId);
+
+    @GET("characters")
+    Call<List<Character>> searchCharactersByName(@Query("name") String name);
 }
